@@ -1,9 +1,9 @@
 "use client";
 
+import { cn } from "cn";
 import { useMovesStore } from "@/entities/move";
 import { useRound, VerifyDialog } from "@/features/play-round";
 import { Button } from "@/shared/ui/button";
-import { cn } from "cn";
 import { Repeat } from "lucide-react";
 
 const RESULT = {
@@ -27,15 +27,15 @@ export function GameBoard() {
             <>
               <p className="text-lg">Choose your move</p>
               <div className="flex max-w-3xl flex-wrap justify-center gap-4">
-                {moves.map((moves, index) => (
+                {moves.map((move, index) => (
                   <Button
-                    key={moves.id}
+                    key={move.id}
                     className="p-5"
                     variant="outline"
                     disabled={!hmac}
                     onClick={() => play(index)}
                   >
-                    {moves.title}
+                    {move.title}
                   </Button>
                 ))}
               </div>
