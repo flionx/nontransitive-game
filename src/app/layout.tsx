@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Nontransitive",
+  title: "Nontransitive game",
   description: "Nontransitive game, create your own conditions!"
 };
 

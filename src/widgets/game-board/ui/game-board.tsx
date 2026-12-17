@@ -1,9 +1,10 @@
 "use client";
 
 import { useMovesStore } from "@/entities/move";
-import { useRound } from "@/features/play-round";
+import { useRound, VerifyDialog } from "@/features/play-round";
 import { Button } from "@/shared/ui/button";
 import { cn } from "cn";
+import { Repeat } from "lucide-react";
 
 const RESULT = {
   win: { text: "You win!", color: "text-win" },
@@ -16,16 +17,30 @@ export function GameBoard() {
   const { result, play, playAgain, hmac } = useRound(moves);
 
   return (
-    <main className="flex min-h-dvh flex-col p-6">
-      <header className="text-center">
-        <h1 className="mb-3 text-3xl font-bold">Nontransitive game</h1>
-        <p className="text-muted-foreground text-xs break-all">
-          <b>HMAC:</b> {hmac ?? ""}
-        </p>
+    <div className="flex min-h-dvh flex-col p-6">
+      <header>
+        <h1 className="text-3xl font-bold">Nontransitive game</h1>
       </header>
-      <div className="flex flex-1 flex-col items-center justify-center gap-8">
+      <main className="flex flex-1 flex-col items-center justify-center gap-8">
         <div className="flex min-h-32 flex-col items-center justify-center gap-4">
-          {result ? (
+          {result === null ? (
+            <>
+              <p className="text-lg">Choose your move</p>
+              <div className="flex max-w-3xl flex-wrap justify-center gap-4">
+                {moves.map((moves, index) => (
+                  <Button
+                    key={moves.id}
+                    className="p-5"
+                    variant="outline"
+                    disabled={!hmac}
+                    onClick={() => play(index)}
+                  >
+                    {moves.title}
+                  </Button>
+                ))}
+              </div>
+            </>
+          ) : (
             <>
               <p className={cn("text-4xl font-bold", RESULT[result.moveResult].color)}>
                 {RESULT[result.moveResult].text}
@@ -33,31 +48,26 @@ export function GameBoard() {
               <p className="text-lg">
                 You: {result.playerMove.title} vs Computer: {result.computerMove.title}
               </p>
-              <Button className="p-5" onClick={playAgain}>
-                Play again
-              </Button>
+              <div className="flex items-center gap-3">
+                <VerifyDialog
+                  secretKey={result.key}
+                  computerMove={result.computerMove.title}
+                  hmac={hmac ?? ""}
+                />
+                <Button className="p-5" onClick={playAgain}>
+                  Play again
+                  <Repeat />
+                </Button>
+              </div>
             </>
-          ) : (
-            <p className="text-lg">Choose your move</p>
           )}
         </div>
-
-        {result === null && (
-          <div className="flex max-w-3xl flex-wrap justify-center gap-4">
-            {moves.map((moves, index) => (
-              <Button
-                key={moves.id}
-                className="p-5"
-                variant="outline"
-                disabled={!hmac}
-                onClick={() => play(index)}
-              >
-                {moves.title}
-              </Button>
-            ))}
-          </div>
-        )}
-      </div>
-    </main>
+      </main>
+      <footer>
+        <p className="text-muted-foreground text-center text-xs break-all md:text-sm">
+          <b>HMAC:</b> {hmac ?? ""}
+        </p>
+      </footer>
+    </div>
   );
 }
