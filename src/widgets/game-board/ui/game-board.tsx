@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { useMovesStore } from "@/entities/move";
 import { useRound, VerifyDialog } from "@/features/play-round";
+import { SettingsDialog } from "@/features/edit-moves";
 import { Button } from "@/shared/ui/button";
 import { Repeat } from "lucide-react";
 
@@ -18,8 +19,9 @@ export function GameBoard() {
 
   return (
     <div className="flex min-h-dvh flex-col p-6">
-      <header>
-        <h1 className="text-3xl font-bold">Nontransitive game</h1>
+      <header className="flex flex-wrap items-center justify-between gap-2 lg:justify-around">
+        <h1 className="text-3xl font-bold text-nowrap">Nontransitive game</h1>
+        <SettingsDialog />
       </header>
       <main className="flex flex-1 flex-col items-center justify-center gap-8">
         <div className="flex min-h-32 flex-col items-center justify-center gap-4">
