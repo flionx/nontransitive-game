@@ -1,12 +1,13 @@
 "use client";
 
 import { cn } from "cn";
+import { Repeat, User } from "lucide-react";
 import { useMovesStore } from "@/entities/move";
 import { useRound, VerifyDialog } from "@/features/play-round";
 import { SettingsDialog } from "@/features/edit-moves";
 import { Button } from "@/shared/ui/button";
-import { Repeat } from "lucide-react";
-import { MovePicker } from "@/features/play-round/ui/move-picker";
+import { MovePicker } from "@/features/play-round";
+import { RulesDialog } from "@/features/show-rules";
 
 const RESULT = {
   win: { text: "You win!", color: "text-win" },
@@ -22,7 +23,10 @@ export function GameBoard() {
     <div className="flex min-h-dvh flex-col p-6">
       <header className="flex flex-wrap items-center justify-between gap-2 lg:justify-around">
         <h1 className="text-3xl font-bold text-nowrap">Nontransitive game</h1>
-        <SettingsDialog />
+        <div className="flex gap-2">
+          <RulesDialog />
+          <SettingsDialog />
+        </div>
       </header>
       <main className="flex flex-1 flex-col items-center justify-center gap-8">
         <div className="flex min-h-32 flex-col items-center justify-center gap-4">
@@ -36,9 +40,19 @@ export function GameBoard() {
               <p className={cn("text-4xl font-bold", RESULT[result.moveResult].color)}>
                 {RESULT[result.moveResult].text}
               </p>
-              <p className="text-lg">
-                You: {result.playerMove.title} vs Computer: {result.computerMove.title}
-              </p>
+              <div className="flex items-center text-lg">
+                <User className="mr-1" />
+                <span>
+                  {result.playerMove.title} vs {result.computerMove.title}
+                </span>
+              </div>
+              {result.moveResult !== "draw" && (
+                <p className="text-muted-foreground">
+                  {result.moveResult === "win"
+                    ? `${result.playerMove.title} beats ${result.computerMove.title}`
+                    : `${result.computerMove.title} beats ${result.playerMove.title}`}
+                </p>
+              )}
               <div className="flex items-center gap-3">
                 <VerifyDialog
                   secretKey={result.key}
