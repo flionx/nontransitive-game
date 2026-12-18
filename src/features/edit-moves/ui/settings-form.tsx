@@ -2,6 +2,25 @@
 
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  closestCenter,
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy
+} from "@dnd-kit/sortable";
+import {
+  restrictToParentElement,
+  restrictToVerticalAxis,
+  restrictToWindowEdges
+} from "@dnd-kit/modifiers";
 import { useMovesStore } from "@/entities/move";
 import { settingsSchema, type SettingsValues } from "../model/schema";
 import { MoveRow } from "./move-row";
@@ -16,7 +35,7 @@ export function SettingsForm({ onSave }: { onSave: () => void }) {
     defaultValues: { moves: moves.map(({ id, title }) => ({ moveId: id, title })) }
   });
 
-  const { fields, append, remove } = useFieldArray({ control, name: "moves" });
+  const { fields, append, remove, move } = useFieldArray({ control, name: "moves" });
   const values = useWatch({ control, name: "moves" });
   const check = settingsSchema.safeParse({ moves: values });
 
@@ -31,17 +50,42 @@ export function SettingsForm({ onSave }: { onSave: () => void }) {
     onSave();
   });
 
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  );
+
+  const reorder = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    const from = fields.findIndex((field) => field.id === active.id);
+    const to = fields.findIndex((field) => field.id === over.id);
+    move(from, to);
+  };
+
   return (
     <form onSubmit={submit} className="space-y-4">
-      <ul className="max-h-[50dvh] space-y-2 overflow-y-auto p-1">
-        {fields.map((field, index) => (
-          <MoveRow
-            key={field.id}
-            inputProps={register(`moves.${index}.title`)}
-            onRemove={() => remove(index)}
-          />
-        ))}
-      </ul>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={reorder}
+        modifiers={[restrictToParentElement, restrictToVerticalAxis, restrictToWindowEdges]}
+      >
+        <SortableContext
+          items={fields.map((field) => field.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          <ul className="scrollbar-thumb-accent max-h-[50dvh] scrollbar-track-transparent space-y-2 overflow-y-auto p-1">
+            {fields.map((field, index) => (
+              <MoveRow
+                key={field.id}
+                id={field.id}
+                inputProps={register(`moves.${index}.title`)}
+                onRemove={() => remove(index)}
+              />
+            ))}
+          </ul>
+        </SortableContext>
+      </DndContext>
 
       <p className="text-destructive min-h-5 text-sm">{check.error?.issues[0].message}</p>
 
