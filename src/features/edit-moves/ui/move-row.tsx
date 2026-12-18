@@ -7,11 +7,12 @@ import { GripVertical, Trash } from "lucide-react";
 
 interface MoveRowProps {
   id: string;
+  beats: string[];
   inputProps: UseFormRegisterReturn;
   onRemove: () => void;
 }
 
-export function MoveRow({ id, inputProps, onRemove }: MoveRowProps) {
+export function MoveRow({ id, beats, inputProps, onRemove }: MoveRowProps) {
   const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id });
 
   return (
@@ -29,6 +30,11 @@ export function MoveRow({ id, inputProps, onRemove }: MoveRowProps) {
         <Button type="button" variant="ghost" size="icon" onClick={onRemove}>
           <Trash />
         </Button>
+      </div>
+      <div className="hidden group-data-[show-rules=true]:block">
+        {beats.length > 0 && (
+          <p className="text-muted-foreground truncate pl-8 text-xs">Beats: {beats.join(", ")}</p>
+        )}
       </div>
     </li>
   );

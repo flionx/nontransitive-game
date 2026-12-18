@@ -10,11 +10,12 @@ import {
   DialogTrigger
 } from "@/shared/ui/dialog";
 import { SettingsForm } from "./settings-form";
-import { buttonVariants } from "@/shared/ui/button";
+import { Button, buttonVariants } from "@/shared/ui/button";
 import { Settings } from "lucide-react";
 
 export function SettingsDialog() {
   const [open, setOpen] = useState(false);
+  const [showRules, setShowRules] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -26,10 +27,13 @@ export function SettingsDialog() {
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>
-            Each move beats the half of the circle that follows it
+            Each move beats the half of the circle that follows it.
+            <Button variant="link" className="px-0" onClick={() => setShowRules((v) => !v)}>
+              {showRules ? "Hide" : "Show"} rules
+            </Button>
           </DialogDescription>
         </DialogHeader>
-        <SettingsForm onSave={() => setOpen(false)} />
+        <SettingsForm onSave={() => setOpen(false)} showRules={showRules} />
       </DialogContent>
     </Dialog>
   );
