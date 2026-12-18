@@ -31,6 +31,7 @@
 @theme inline {
   --font-sans: var(--font-inter);
   --font-heading: var(--font-inter);
+  --font-display: var(--font-unbounded);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-popover: var(--popover);
@@ -64,5 +65,30 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(ellipse at 50% 30%, #304cbe 0%, transparent 70%);
+    background-attachment: fixed;
+  }
+}
+
+@utility btn {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  box-shadow: 0 5px 0 #b9a977;
+  transition:
+    transform 80ms,
+    box-shadow 80ms;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #b9a977;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
   }
 }

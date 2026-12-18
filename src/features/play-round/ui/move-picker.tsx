@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import type { Move } from "@/entities/move";
 
@@ -29,15 +28,15 @@ export function MovePicker({ moves, disabled, onPick }: Props) {
 
       <div className="flex max-h-[40dvh] flex-wrap justify-center gap-3 overflow-y-auto p-1">
         {visible.map(({ move, index }) => (
-          <Button
+          <button
             key={move.id}
-            variant="outline"
+            type="button"
             disabled={disabled}
-            className="min-w-32 p-5"
+            className="btn cursor-pointer px-4 py-2"
             onClick={() => onPick(index)}
           >
             {move.title}
-          </Button>
+          </button>
         ))}
         {visible.length === 0 && <p className="text-muted-foreground">Nothing found</p>}
       </div>
