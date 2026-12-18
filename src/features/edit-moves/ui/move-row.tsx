@@ -33,7 +33,9 @@ export function MoveRow({ id, beats, inputProps, onRemove }: MoveRowProps) {
       </div>
       <div className="hidden group-data-[show-rules=true]:block">
         {beats.length > 0 && (
-          <p className="text-muted-foreground truncate pl-8 text-xs">Beats: {beats.join(", ")}</p>
+          <p className="text-muted-foreground truncate pl-8 text-xs text-wrap">
+            Beats: {beats.join(", ")}
+          </p>
         )}
       </div>
     </li>

@@ -27,7 +27,7 @@ export function SettingsDialog() {
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>
-            Each move beats the half of the circle that follows it.
+            Each move beats the half of the circle that follows it.{" "}
             <Button variant="link" className="px-0" onClick={() => setShowRules((v) => !v)}>
               {showRules ? "Hide" : "Show"} rules
             </Button>

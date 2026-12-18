@@ -6,6 +6,7 @@ import { useRound, VerifyDialog } from "@/features/play-round";
 import { SettingsDialog } from "@/features/edit-moves";
 import { Button } from "@/shared/ui/button";
 import { Repeat } from "lucide-react";
+import { MovePicker } from "@/features/play-round/ui/move-picker";
 
 const RESULT = {
   win: { text: "You win!", color: "text-win" },
@@ -28,19 +29,7 @@ export function GameBoard() {
           {result === null ? (
             <>
               <p className="text-lg">Choose your move</p>
-              <div className="flex max-w-3xl flex-wrap justify-center gap-4">
-                {moves.map((move, index) => (
-                  <Button
-                    key={move.id}
-                    className="p-5"
-                    variant="outline"
-                    disabled={!hmac}
-                    onClick={() => play(index)}
-                  >
-                    {move.title}
-                  </Button>
-                ))}
-              </div>
+              <MovePicker moves={moves} disabled={!hmac} onPick={play} />
             </>
           ) : (
             <>
