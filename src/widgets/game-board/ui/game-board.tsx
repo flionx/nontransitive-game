@@ -1,11 +1,10 @@
 "use client";
 
 import { cn } from "cn";
-import { Repeat, User } from "lucide-react";
-import { useMovesStore } from "@/entities/move";
+import { Repeat } from "lucide-react";
+import { MoveCard, type MoveResult, useMovesStore } from "@/entities/move";
 import { useRound, VerifyDialog } from "@/features/play-round";
 import { SettingsDialog } from "@/features/edit-moves";
-import { Button } from "@/shared/ui/button";
 import { MovePicker } from "@/features/play-round";
 import { RulesDialog } from "@/features/show-rules";
 
@@ -14,6 +13,8 @@ const RESULT = {
   lose: { text: "You lose", color: "text-lose" },
   draw: { text: "Draw", color: "text-foreground" }
 };
+
+const OPPOSITE: Record<MoveResult, MoveResult> = { win: "lose", lose: "win", draw: "draw" };
 
 export function GameBoard() {
   const moves = useMovesStore((state) => state.moves);
@@ -29,23 +30,34 @@ export function GameBoard() {
         </div>
       </header>
       <main className="flex flex-1 flex-col items-center justify-center gap-8">
-        <div className="flex min-h-32 flex-col items-center justify-center gap-4">
+        <section className="flex items-center gap-3 sm:gap-6">
+          <MoveCard
+            label="You"
+            title={result?.playerMove.title ?? null}
+            state={result?.moveResult ?? null}
+          />
+          <span className="font-display text-muted-foreground text-xl">VS</span>
+          <MoveCard
+            label="Computer"
+            title={result?.computerMove.title ?? null}
+            state={result ? OPPOSITE[result.moveResult] : null}
+            delayed
+          />
+        </section>
+
+        <section className="flex min-h-35 flex-col items-center justify-center gap-4">
           {result === null ? (
-            <>
-              <p className="text-lg">Choose your move</p>
-              <MovePicker moves={moves} disabled={!hmac} onPick={play} />
-            </>
+            <MovePicker moves={moves} disabled={!hmac} onPick={play} />
           ) : (
             <>
-              <p className={cn("text-4xl font-bold", RESULT[result.moveResult].color)}>
+              <p
+                className={cn(
+                  "animate-pop font-display text-3xl font-bold sm:text-4xl",
+                  RESULT[result.moveResult].color
+                )}
+              >
                 {RESULT[result.moveResult].text}
               </p>
-              <div className="flex items-center text-lg">
-                <User className="mr-1" />
-                <span>
-                  {result.playerMove.title} vs {result.computerMove.title}
-                </span>
-              </div>
               {result.moveResult !== "draw" && (
                 <p className="text-muted-foreground">
                   {result.moveResult === "win"
@@ -59,14 +71,18 @@ export function GameBoard() {
                   computerMove={result.computerMove.title}
                   hmac={hmac ?? ""}
                 />
-                <Button className="p-5" onClick={playAgain}>
+                <button
+                  type="button"
+                  onClick={playAgain}
+                  className="btn relative -top-0.5 flex cursor-pointer items-center gap-2 px-5 py-2"
+                >
                   Play again
-                  <Repeat />
-                </Button>
+                  <Repeat className="size-4" />
+                </button>
               </div>
             </>
           )}
-        </div>
+        </section>
       </main>
       <footer>
         <p className="text-muted-foreground text-center text-xs break-all md:text-sm">

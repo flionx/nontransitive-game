@@ -16,6 +16,8 @@ export function MovePicker({ moves, disabled, onPick }: Props) {
 
   return (
     <div className="flex w-full max-w-3xl flex-col items-center gap-4">
+      <p className="text-lg">Choose your move</p>
+
       {moves.length > SEARCH_THRESHOLD && (
         <Input
           className="max-w-xs"
