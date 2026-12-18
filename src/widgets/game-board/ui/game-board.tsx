@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { Repeat } from "lucide-react";
 import { MoveCard, type MoveResult, useMovesStore } from "@/entities/move";
-import { useRound, VerifyDialog } from "@/features/play-round";
+import { useCelebration, useRound, VerifyDialog } from "@/features/play-round";
 import { SettingsDialog } from "@/features/edit-moves";
 import { MovePicker } from "@/features/play-round";
 import { RulesDialog } from "@/features/show-rules";
@@ -19,6 +19,7 @@ const OPPOSITE: Record<MoveResult, MoveResult> = { win: "lose", lose: "win", dra
 export function GameBoard() {
   const moves = useMovesStore((state) => state.moves);
   const { result, play, playAgain, hmac } = useRound(moves);
+  useCelebration(result?.key, result?.moveResult);
 
   return (
     <div className="flex min-h-dvh flex-col p-6">

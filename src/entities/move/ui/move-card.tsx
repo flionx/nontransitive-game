@@ -3,7 +3,7 @@ import { type MoveResult } from "../model/types";
 
 const STATE_CLASS: Record<MoveResult, string> = {
   win: "border-win shadow-[0_0_32px_-8px_var(--win)]",
-  lose: "border-border opacity-70",
+  lose: "border-border opacity-70 animate-shake",
   draw: "border-primary"
 };
 

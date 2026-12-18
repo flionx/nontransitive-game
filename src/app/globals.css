@@ -123,9 +123,33 @@
   animation: pop 350ms cubic-bezier(0.3, 1.5, 0.6, 1) 600ms both;
 }
 
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@utility animate-shake {
+  animation: shake 400ms ease-in-out 600ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-reveal,
-  .animate-pop {
+  .animate-pop,
+  .animate-shake {
     animation: none;
   }
 }
