@@ -22,9 +22,9 @@ export function GameBoard() {
   useCelebration(result?.key, result?.moveResult);
 
   return (
-    <div className="flex min-h-dvh flex-col p-6">
+    <div className="flex min-h-dvh flex-col p-4 sm:p-6">
       <header className="flex flex-wrap items-center justify-between gap-2 lg:justify-around">
-        <h1 className="text-3xl font-bold text-nowrap">Nontransitive game</h1>
+        <h1 className="text-xl font-bold text-nowrap sm:text-3xl">Nontransitive game</h1>
         <div className="flex gap-2">
           <RulesDialog />
           <SettingsDialog />
