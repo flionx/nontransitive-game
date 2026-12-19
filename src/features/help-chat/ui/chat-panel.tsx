@@ -1,6 +1,6 @@
 import { SubmitEventHandler, useEffect, useRef, useState } from "react";
 import { cn } from "cn";
-import { Send, X } from "lucide-react";
+import { RotateCw, Send, X } from "lucide-react";
 import { useMovesStore } from "@/entities/move";
 import { ChatState } from "../model/useChat";
 import { Button } from "@/shared/ui/button";
@@ -8,7 +8,14 @@ import { Input } from "@/shared/ui/input";
 
 type ChatPanelProps = ChatState & { onClose: () => void };
 
-export function ChatPanel({ messages, status, send, onClose }: ChatPanelProps) {
+export function ChatPanel({
+  messages,
+  status,
+  errorMessage,
+  send,
+  retry,
+  onClose
+}: ChatPanelProps) {
   const moves = useMovesStore((s) => s.moves);
   const [text, setText] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
@@ -35,7 +42,7 @@ export function ChatPanel({ messages, status, send, onClose }: ChatPanelProps) {
     const value = text.trim();
     if (!value || loading) return;
     setText("");
-    send(value);
+    send(value, messages);
   };
 
   return (
@@ -60,7 +67,7 @@ export function ChatPanel({ messages, status, send, onClose }: ChatPanelProps) {
                   size="sm"
                   variant="secondary"
                   disabled={loading}
-                  onClick={() => send(suggestion)}
+                  onClick={() => send(suggestion, messages)}
                 >
                   {suggestion}
                 </Button>
@@ -84,7 +91,14 @@ export function ChatPanel({ messages, status, send, onClose }: ChatPanelProps) {
         ))}
 
         {status === "error" && (
-          <p className="text-destructive text-sm">Something went wrong. Try again in a moment</p>
+          <div className="text-destructive flex flex-wrap items-center gap-2 text-sm">
+            <span>{errorMessage}</span>
+            {messages.at(-1)?.role === "user" && (
+              <Button size="icon" variant="secondary" onClick={retry}>
+                <RotateCw />
+              </Button>
+            )}
+          </div>
         )}
         <div ref={endRef} />
       </div>
