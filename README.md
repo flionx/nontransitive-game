@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nontransitive game
 
-## Getting Started
+A one-player game in the spirit of Rock Paper Scissors with any odd number of moves (3 or more).
+You can rename, add, remove and reorder moves in the settings.
+Moves stand in a circle, and the order defines who beats who: each move beats the next (n - 1) / 2 moves and loses to the previous ones.
+The computer proves it plays fair using HMAC. A help bot answers questions about the rules.
 
-First, run the development server:
+**Live demo:** https://nontransitive-game.vercel.app/
+
+## Features
+
+- Default moves: Rock, Scissors, Paper.
+- Settings dialog: add (randomly generated names), remove, rename, reorder with drag and drop.
+- Fair play check: the HMAC of the computer's move is shown before you choose.
+  After the round the key is revealed and you can verify it yourself.
+- Rules dialog: pick a move to see what it beats and what beats it.
+- Ask AI: a chat assistant with streaming answers.
+
+## How to verify fairness
+
+Before your choice the game shows `HMAC-SHA256(key, computerMove)`.
+After the round it reveals the key. Calculate HMAC-SHA256 of the computer's move name with the key (as plain text, not hex) in any online tool and compare the result.
+
+## Stack
+
+| Area          | Tools                     |
+| ------------- | ------------------------- |
+| Framework     | Next.js 16, React 19      |
+| Language      | TypeScript                |
+| Styling       | Tailwind CSS 4, shadcn/ui |
+| Drag and drop | dnd-kit                   |
+| Forms         | React Hook Form + Zod     |
+| State         | Zustand                   |
+| AI SDK        | @google/genai             |
+
+## Getting started
+
+### Prerequisites
+
+Node.js 22+, pnpm (version pinned in `package.json` via `packageManager`)
+
+### Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/flionx/nontransitive-game.git
+cd nontransitive-game
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable         | Description                              |
+| ---------------- | ---------------------------------------- |
+| `GEMINI_API_KEY` | API key from Google AI Studio            |
+| `GEMINI_MODEL`   | Model id, for example `gemini-3.6-flash` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Scripts
 
-## Learn More
+| Command             | Description              |
+| ------------------- | ------------------------ |
+| `pnpm dev`          | Start the dev server     |
+| `pnpm build`        | Production build         |
+| `pnpm start`        | Run the production build |
+| `pnpm format:check` | Check formatting         |
+| `pnpm test`         | Run tests                |
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The code follows a [Feature-Sliced Design](https://feature-sliced.design) layout. `src/app` holds only Next.js routes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/        Next.js routes + FSD app layer
+  widgets/    game-board
+  features/   edit-moves, help-chat, play-round, show-rules
+  entities/   move
+  shared/     ui kit, lib
+```
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the [MIT License](./LICENSE).
