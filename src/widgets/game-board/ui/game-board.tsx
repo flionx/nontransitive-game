@@ -7,6 +7,7 @@ import { useCelebration, useRound, VerifyDialog } from "@/features/play-round";
 import { SettingsDialog } from "@/features/edit-moves";
 import { MovePicker } from "@/features/play-round";
 import { RulesDialog } from "@/features/show-rules";
+import { HelpChat } from "@/features/help-chat";
 
 const RESULT = {
   win: { text: "You win!", color: "text-win" },
@@ -84,6 +85,7 @@ export function GameBoard() {
             </>
           )}
         </section>
+        <HelpChat />
       </main>
       <footer>
         <p className="text-muted-foreground text-center text-xs break-all md:text-sm">
