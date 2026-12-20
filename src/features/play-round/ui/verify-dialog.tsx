@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { buttonVariants } from "@/shared/ui/button";
 import {
   Dialog,
@@ -7,7 +8,6 @@ import {
   DialogTitle,
   DialogTrigger
 } from "@/shared/ui/dialog";
-import { cn } from "cn";
 
 interface VerifyDialogProps {
   secretKey: string;

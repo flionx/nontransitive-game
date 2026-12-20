@@ -1,9 +1,11 @@
+"use client";
+
 import { type UseFormRegisterReturn } from "react-hook-form";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { GripVertical, Trash } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
-import { GripVertical, Trash } from "lucide-react";
 
 interface MoveRowProps {
   id: string;

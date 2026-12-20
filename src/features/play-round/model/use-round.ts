@@ -1,7 +1,9 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { getMoveResult, Move } from "@/entities/move";
 import { generateKey, hmacSha256 } from "@/shared/lib/hmac";
-import { randomInt } from "@/shared/lib/randomInt";
+import { randomInt } from "@/shared/lib/random-int";
 
 interface Round {
   key: string;

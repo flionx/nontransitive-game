@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { Repeat } from "lucide-react";
-import { MoveCard, type MoveResult, useMovesStore } from "@/entities/move";
+import { useMovesStore, MoveCard, type MoveResult } from "@/entities/move";
 import { useCelebration, useRound, VerifyDialog } from "@/features/play-round";
 import { SettingsDialog } from "@/features/edit-moves";
 import { MovePicker } from "@/features/play-round";
@@ -11,7 +11,7 @@ import { HelpChat } from "@/features/help-chat";
 
 const RESULT = {
   win: { text: "You win!", color: "text-win" },
-  lose: { text: "You lose", color: "text-lose" },
+  lose: { text: "You lose", color: "text-destructive" },
   draw: { text: "Draw", color: "text-foreground" }
 };
 

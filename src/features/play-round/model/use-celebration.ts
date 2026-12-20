@@ -1,5 +1,7 @@
-import { type MoveResult } from "@/entities/move";
+"use client";
+
 import { useEffect } from "react";
+import { type MoveResult } from "@/entities/move";
 
 export function useCelebration(roundKey: string | undefined, moveResult: MoveResult | undefined) {
   useEffect(() => {

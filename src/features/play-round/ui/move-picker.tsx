@@ -1,6 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { Input } from "@/shared/ui/input";
-import type { Move } from "@/entities/move";
+import { type Move } from "@/entities/move";
 
 const SEARCH_THRESHOLD = 9;
 

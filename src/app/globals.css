@@ -21,7 +21,6 @@
   --accent-foreground: #f5f6ff;
   --destructive: #ff6b5e;
   --win: #4fd08a;
-  --lose: #ff6b5e;
   --border: #4a5db0;
   --input: #4a5db0;
   --ring: #fff4d6;
@@ -46,7 +45,6 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-win: var(--win);
-  --color-lose: var(--lose);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

@@ -1,5 +1,7 @@
-import { useMovesStore } from "@/entities/move";
+"use client";
+
 import { useEffect, useRef, useState } from "react";
+import { useMovesStore } from "@/entities/move";
 
 export interface ChatMessage {
   id: string;

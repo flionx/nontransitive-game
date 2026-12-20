@@ -1,4 +1,4 @@
-import { randomInt } from "./randomInt";
+import { randomInt } from "./random-int";
 
 const START = [
   "Ar",
