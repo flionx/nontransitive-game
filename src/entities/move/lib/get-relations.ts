@@ -1,5 +1,5 @@
 import { type Move } from "../model/types";
-import { getMoveResult } from "./getMoveResult";
+import { getMoveResult } from "./get-move-result";
 
 export function getRelations(moves: Move[], index: number) {
   const beats: string[] = [];

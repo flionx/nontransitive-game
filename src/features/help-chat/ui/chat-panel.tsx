@@ -1,3 +1,5 @@
+"use client";
+
 import { SubmitEventHandler, useEffect, useRef, useState } from "react";
 import { cn } from "cn";
 import { RotateCw, Send, X } from "lucide-react";

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { MessageCircle } from "lucide-react";
 import { useChat } from "../model/useChat";
 import { ChatPanel } from "./chat-panel";
-import { MessageCircle } from "lucide-react";
 import { Button } from "@/shared/ui/button";
 
 export function HelpChat() {

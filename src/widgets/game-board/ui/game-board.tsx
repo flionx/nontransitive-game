@@ -2,16 +2,14 @@
 
 import { cn } from "cn";
 import { Repeat } from "lucide-react";
-import { MoveCard, type MoveResult, useMovesStore } from "@/entities/move";
+import { useMovesStore, MoveCard, type MoveResult } from "@/entities/move";
 import { useCelebration, useRound, VerifyDialog } from "@/features/play-round";
-import { SettingsDialog } from "@/features/edit-moves";
 import { MovePicker } from "@/features/play-round";
-import { RulesDialog } from "@/features/show-rules";
 import { HelpChat } from "@/features/help-chat";
 
 const RESULT = {
   win: { text: "You win!", color: "text-win" },
-  lose: { text: "You lose", color: "text-lose" },
+  lose: { text: "You lose", color: "text-destructive" },
   draw: { text: "Draw", color: "text-foreground" }
 };
 
@@ -23,16 +21,7 @@ export function GameBoard() {
   useCelebration(result?.key, result?.moveResult);
 
   return (
-    <div className="flex min-h-dvh flex-col p-4 sm:p-6">
-      <header className="flex flex-wrap items-center justify-between gap-2 lg:justify-around">
-        <h1 className="font-display text-xl font-bold text-nowrap sm:text-2xl">
-          Nontransitive game
-        </h1>
-        <div className="flex gap-2">
-          <RulesDialog />
-          <SettingsDialog />
-        </div>
-      </header>
+    <>
       <main className="flex flex-1 flex-col items-center justify-center gap-8">
         <section className="flex items-center gap-3 sm:gap-6">
           <MoveCard
@@ -94,6 +83,6 @@ export function GameBoard() {
           <b>HMAC:</b> {hmac ?? ""}
         </p>
       </footer>
-    </div>
+    </>
   );
 }

@@ -25,7 +25,7 @@ import { getMoveResult, useMovesStore } from "@/entities/move";
 import { settingsSchema, type SettingsValues } from "../model/schema";
 import { MoveRow } from "./move-row";
 import { Button } from "@/shared/ui/button";
-import { generateName } from "@/shared/lib/generateName";
+import { generateName } from "@/shared/lib/generate-name";
 import { DEFAULT_MOVES } from "@/entities/move";
 
 interface SettingsFormProps {

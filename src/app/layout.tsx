@@ -1,5 +1,5 @@
 import { Inter, Unbounded } from "next/font/google";
-import type { Metadata } from "next";
+import { type Metadata } from "next";
 import { cn } from "@/shared/lib/utils";
 import "./globals.css";
 

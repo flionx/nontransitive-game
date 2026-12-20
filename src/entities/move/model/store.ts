@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import { Move } from "./types";
 import { DEFAULT_MOVES } from "./defaults";
+import { type Move } from "./types";
 
 interface MovesState {
   moves: Move[];

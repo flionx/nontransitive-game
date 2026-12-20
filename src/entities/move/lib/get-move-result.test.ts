@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getMoveResult } from "./getMoveResult";
+import { getMoveResult } from "./get-move-result";
 
-describe("getMoveResult", () => {
+describe("get-move-result", () => {
   it("follows basic rules", () => {
     expect(getMoveResult(0, 0, 3)).toBe("draw");
     expect(getMoveResult(0, 1, 3)).toBe("win");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Settings } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -11,7 +12,6 @@ import {
 } from "@/shared/ui/dialog";
 import { SettingsForm } from "./settings-form";
 import { Button, buttonVariants } from "@/shared/ui/button";
-import { Settings } from "lucide-react";
 
 export function SettingsDialog() {
   const [open, setOpen] = useState(false);
