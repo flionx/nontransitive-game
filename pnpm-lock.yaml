@@ -58,6 +58,9 @@ importers:
       tw-animate-css:
         specifier: ^1.5.0
         version: 1.5.0
+      unique-names-generator:
+        specifier: ^4.7.1
+        version: 4.7.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -5206,6 +5209,13 @@ packages:
       }
     engines: { node: ">=18" }
 
+  unique-names-generator@4.7.1:
+    resolution:
+      {
+        integrity: sha512-lMx9dX+KRmG8sq6gulYYpKWZc9RlGsgBR6aoO8Qsm3qvkSJ+3rAymr+TnV8EDMrIrwuFJ4kruzMWM/OpYzPoow==
+      }
+    engines: { node: ">=8" }
+
   universalify@2.0.1:
     resolution:
       {
@@ -8596,6 +8606,8 @@ snapshots:
   undici@7.30.5: {}
 
   unicorn-magic@0.3.0: {}
+
+  unique-names-generator@4.7.1: {}
 
   universalify@2.0.1: {}
 

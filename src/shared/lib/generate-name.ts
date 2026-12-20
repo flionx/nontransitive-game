@@ -1,34 +1,22 @@
-import { randomInt } from "./random-int";
+import { adjectives, animals, uniqueNamesGenerator } from "unique-names-generator";
 
-const START = [
-  "Ar",
-  "Or",
-  "Bel",
-  "Col",
-  "Dar",
-  "Tal",
-  "Gor",
-  "Kal",
-  "Tol",
-  "Vel",
-  "El",
-  "Mor",
-  "Os",
-  "Zan"
-];
-const MIDDLE = ["a", "o", "e", "i", "u", ""];
-const END = ["dan", "dor", "gan", "gon", "mir", "nar", "nir", "nix", "ron", "ris", "vex"];
-
-const pick = (items: string[]) => items[randomInt(items.length)];
-const buildName = () => pick(START) + pick(MIDDLE) + pick(END);
+const buildName = (withAdjective = false) =>
+  uniqueNamesGenerator({
+    dictionaries: withAdjective ? [adjectives, animals] : [animals],
+    style: "capital",
+    separator: " "
+  });
 
 export function generateName(taken: string[] = []) {
   const used = new Set(taken.map((t) => t.toLowerCase()));
-  let name = buildName();
 
-  while (used.has(name.toLowerCase())) {
-    name = used.size < 250 ? buildName() : `${buildName()} ${buildName()}}`;
+  for (let i = 0; i < 100; i++) {
+    const name = buildName(i > 30);
+
+    if (name.length <= 20 && !used.has(name.toLowerCase())) {
+      return name;
+    }
   }
 
-  return name;
+  return `Move ${taken.length + 1}`;
 }
